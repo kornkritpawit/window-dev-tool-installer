@@ -129,6 +129,10 @@ Start-Process msiexec -ArgumentList "/i `"$msi`" /qn /norestart" -Wait
 Test-Path "$env:ProgramFiles\RustDesk\rustdesk.exe"
 ```
 
+## SSH Server (เฉพาะเมื่อผู้ใช้ขอ)
+
+ทำตาม [context/docs/ssh-server.md](context/docs/ssh-server.md) ซึ่งตั้งให้ล็อกอินด้วย SSH key เท่านั้น อย่าเสนอหรือติดตั้งเองถ้าผู้ใช้ไม่ได้ขอ
+
 ## การตั้งค่า (ขออนุญาตทีละข้อ)
 
 ค่าที่ใช้จริงอยู่ในโค้ด ให้เปิดไฟล์อ่านแล้วทำตาม อย่าเดาค่าเอง

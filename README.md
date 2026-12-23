@@ -156,6 +156,10 @@ dotnet publish DevToolInstaller.csproj -c Release -r win-arm64 --self-contained 
 
 [AGENT-INSTALL.md](AGENT-INSTALL.md) is a guide an AI agent such as Claude Code can follow to install the same tools. Use it to pick a few tools, set up a machine that already has some of them, or troubleshoot a failed install. For a full setup of a new machine, the exe is faster.
 
+### SSH server
+
+To let other machines connect to this one over SSH with key-only login, follow [context/docs/ssh-server.md](context/docs/ssh-server.md) (Thai). This is a manual setup and is not part of the exe.
+
 ### Bundled Files
 
 The exe requires these files alongside it:

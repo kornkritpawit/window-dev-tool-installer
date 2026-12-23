@@ -13,6 +13,7 @@
 - [Docker Desktop Installer](docker-installer.md) - รายละเอียดการติดตั้ง Docker Desktop พร้อม auto-configuration และ image pull
 - [System Settings Installers](system-settings-installers.md) - รายละเอียดการตั้งค่า Windows Explorer settings และ WSL2 memory/swap limits
 - [Cross-Platform Tools](cross-platform-tools.md) - รายละเอียดการติดตั้ง Git, Windows Terminal, PowerShell 7, Notepad++, Postman, RustDesk และ WireGuard
+- [SSH Server](ssh-server.md) - คู่มือติดตั้ง OpenSSH Server บน Windows แบบล็อกอินด้วย SSH key เท่านั้น (ทำเองหรือให้ AI agent ทำ)
 - [TUI Interface Design](tui-interface-design.md) - การออกแบบ Text-based User Interface ของแอปพลิเคชัน
 
 ## Other Documentation
