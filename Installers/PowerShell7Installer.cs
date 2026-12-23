@@ -2,7 +2,8 @@ namespace DevToolInstaller.Installers;
 
 public class PowerShell7Installer : IInstaller
 {
-    private const string DownloadUrl = "https://github.com/PowerShell/PowerShell/releases/download/v7.5.4/PowerShell-7.5.4-win-x64.msi";
+    // PowerShell 7.7+ no longer ships an MSI, so the fallback stays on 7.6 LTS (winget still gets the newest)
+    private const string FallbackAssetPattern = @"^PowerShell-7\.6\.\d+-win-x64\.msi$";
     private const string InstallerFileName = "PowerShell7Setup.msi";
 
     public string Name => "PowerShell 7";
@@ -47,7 +48,14 @@ public class PowerShell7Installer : IInstaller
             // Fallback to direct download
             progressReporter?.ReportStatus("Downloading PowerShell 7 installer...");
             progressReporter?.ReportProgress(30);
-            await DownloadManager.DownloadFileAsync(DownloadUrl, installerPath, Name, progressReporter, cancellationToken);
+            var downloadUrl = await GitHubReleases.FindAssetUrlAsync("PowerShell/PowerShell", FallbackAssetPattern, cancellationToken);
+            if (downloadUrl == null)
+            {
+                progressReporter?.ReportError("Could not find a PowerShell 7 installer on GitHub");
+                return false;
+            }
+
+            await DownloadManager.DownloadFileAsync(downloadUrl, installerPath, Name, progressReporter, cancellationToken);
 
             progressReporter?.ReportStatus("Running PowerShell 7 installer...");
             progressReporter?.ReportProgress(70);

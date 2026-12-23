@@ -7,7 +7,7 @@
 Docker Desktop installer ทำงาน 3 ขั้นตอนหลัก:
 
 1. **ติดตั้ง Docker Desktop** — ผ่าน winget หรือ direct download
-2. **ตั้งค่า Docker Desktop** — กำหนด memory, CPU, swap ผ่าน settings.json
+2. **ตั้งค่า Docker Desktop** — กำหนด memory, CPU, swap ผ่าน settings-store.json
 3. **Pull Docker image** — ดึง pgvector/pgvector:pg17 image อัตโนมัติ
 
 ## DockerDesktopInstaller
@@ -49,17 +49,17 @@ Docker Desktop installer ทำงาน 3 ขั้นตอนหลัก:
 
 #### 1. Docker Desktop Settings
 
-แก้ไขไฟล์ `%AppData%\Docker Desktop\settings.json`:
+แก้ไขไฟล์ `%AppData%\Docker\settings-store.json`:
 
 | Setting | Value | Description |
 |---------|-------|-------------|
-| `memoryMiB` | `2048` | จำกัด memory เป็น 2GB |
-| `cpus` | `Environment.ProcessorCount` | ใช้ CPU ทั้งหมดที่มี |
-| `swapMiB` | `1024` | กำหนด swap เป็น 1GB |
+| `MemoryMiB` | `2048` | จำกัด memory เป็น 2GB |
+| `Cpus` | `Environment.ProcessorCount` | ใช้ CPU ทั้งหมดที่มี |
+| `SwapMiB` | `1024` | กำหนด swap เป็น 1GB |
 
 การอ่าน/เขียน JSON ใช้ `System.Text.Json` ร่วมกับ [`DockerSettingsContext`](../../DockerSettingsContext.cs) (source-generated JSON serializer สำหรับ AOT compatibility)
 
-> หมายเหตุ: จะแก้ไข settings เฉพาะเมื่อไฟล์ settings.json มีอยู่แล้ว (Docker Desktop ต้องถูกเปิดอย่างน้อย 1 ครั้งเพื่อสร้างไฟล์)
+> หมายเหตุ: จะแก้ไข settings เฉพาะเมื่อไฟล์ settings-store.json มีอยู่แล้ว (Docker Desktop ต้องถูกเปิดอย่างน้อย 1 ครั้งเพื่อสร้างไฟล์)
 
 #### 2. Start on Boot
 
@@ -89,8 +89,8 @@ docker pull pgvector/pgvector:pg17
 
 ### Details
 - **Source file**: [`DockerSettingsContext.cs`](../../DockerSettingsContext.cs)
-- **Purpose**: Source-generated JSON serializer context สำหรับอ่าน/เขียน Docker Desktop settings.json
-- **Supported Types**: `Dictionary<string, object>`, `int`, `long`, `string`, `bool`, `double`
+- **Purpose**: Source-generated JSON serializer context สำหรับอ่าน/เขียน Docker Desktop settings-store.json
+- **Supported Types**: `Dictionary<string, object>`, `JsonElement`, `int`, `long`, `string`, `bool`, `double`
 
 ใช้ `[JsonSerializable]` attributes สำหรับ .NET AOT (Ahead-of-Time) compilation compatibility แทนการใช้ reflection-based JSON serialization
 

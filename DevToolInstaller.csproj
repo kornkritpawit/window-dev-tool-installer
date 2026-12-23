@@ -13,9 +13,9 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <!-- Application icon and version -->
     <ApplicationIcon>app.ico</ApplicationIcon>
-    <Version>2025.11.11.0</Version>
-    <AssemblyVersion>2025.11.11.0</AssemblyVersion>
-    <FileVersion>2025.11.11.0</FileVersion>
+    <Version>2026.12.23.0</Version>
+    <AssemblyVersion>2026.12.23.0</AssemblyVersion>
+    <FileVersion>2026.12.23.0</FileVersion>
   </PropertyGroup>
 
   <!-- Bundle config files (oh-my-posh theme etc.) with the output -->

@@ -14,8 +14,8 @@
 ติดตั้ง **.NET 10.0 SDK** สำหรับพัฒนาแอปพลิเคชัน .NET สมัยใหม่
 
 ### Details
-- **Package Source**: ดาวน์โหลดโดยตรงจาก Microsoft (builds.dotnet.microsoft.com)
-- **Target Version**: `10.0.100`
+- **Package Source**: ดาวน์โหลดโดยตรงจาก Microsoft (ลิงก์ aka.ms ที่ชี้ไปตัวล่าสุดเสมอ)
+- **Target Version**: `10.0.x` ล่าสุด
 - **Installation Method**: ดาวน์โหลด installer แล้วรันแบบ quiet
 - **Category**: CSharp
 - **Dependencies**: None
@@ -25,8 +25,8 @@ Installer ตรวจสอบ CPU architecture อัตโนมัติแ�
 
 | Architecture | Download URL | Installer File |
 |---|---|---|
-| **ARM64** | `https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.100/dotnet-sdk-10.0.100-win-arm64.exe` | `dotnet-sdk-10.0.100-win-arm64.exe` |
-| **x64** (default) | `https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.100/dotnet-sdk-10.0.100-win-x64.exe` | `dotnet-sdk-10.0.100-win-x64.exe` |
+| **ARM64** | `https://aka.ms/dotnet/10.0/dotnet-sdk-win-arm64.exe` | `dotnet-sdk-10.0-win-arm64.exe` |
+| **x64** (default) | `https://aka.ms/dotnet/10.0/dotnet-sdk-win-x64.exe` | `dotnet-sdk-10.0-win-x64.exe` |
 
 การตรวจสอบ architecture ใช้ `RuntimeInformation.OSArchitecture` จาก `System.Runtime.InteropServices`
 

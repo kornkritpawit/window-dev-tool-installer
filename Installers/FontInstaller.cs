@@ -8,7 +8,7 @@ namespace DevToolInstaller.Installers;
 public partial class FontInstaller : IInstaller
 {
     private const string CascadiaMonoDownloadUrl =
-        "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.4.0/CascadiaMono.zip";
+        "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/CascadiaMono.zip";
 
     private static readonly string BundledThaiSarabunZip =
         Path.Combine(AppContext.BaseDirectory, "font", "THSARABUN_PSK.zip");

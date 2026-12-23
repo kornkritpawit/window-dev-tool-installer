@@ -9,7 +9,7 @@ A high-performance development environment setup tool for Windows that automatic
 - 📊 **Progress Tracking**: Visual feedback with download speed and percentage
 - 🎯 **Individual Tool Selection**: Checkbox UI — select individual tools or entire categories, batch install
 - 🛠️ **28 Tools**: Comprehensive development environment in one click
-- 🎨 **31 VS Code Extensions**: Pre-configured for C#, Python, React, Vue, Svelte, and more
+- 🎨 **30 VS Code Extensions**: Pre-configured for C#, Python, React, Vue, Svelte, and more
 - ⚙️ **40+ VS Code Settings**: Pro developer settings applied automatically
 - 🔒 **Browser Privacy Settings**: Chrome, Edge, Brave policies via Registry
 
@@ -18,12 +18,12 @@ A high-performance development environment setup tool for Windows that automatic
 ### C# Development (1 tool)
 | Tool | Description |
 |------|-------------|
-| .NET 10 SDK | Latest .NET development framework |
+| .NET 10 SDK | .NET LTS development framework (newest 10.0.x) |
 
 ### Python Development (5 tools)
 | Tool | Description |
 |------|-------------|
-| Python | Python runtime with PATH configuration |
+| Python | Python 3.14 runtime with PATH configuration |
 | pip | Python package manager |
 | Poetry | Python dependency management and packaging |
 | uv | Ultra-fast Python package installer (Rust-based, replaces pip/virtualenv) |
@@ -33,15 +33,15 @@ A high-performance development environment setup tool for Windows that automatic
 | Tool | Description |
 |------|-------------|
 | NVM for Windows | Node Version Manager for managing multiple Node.js versions |
-| Node.js 20 | LTS Node.js runtime (via nvm) |
+| Node.js LTS | Node.js 26 LTS runtime (via nvm) |
 | npm | Node.js package manager (updated to latest) |
-| Node.js Dev Tools | Global npm packages: pnpm, nodemon, express-generator, typescript, ts-node |
+| Node.js Dev Tools | Global npm packages: pnpm, nodemon, express-generator, typescript, tsx |
 
 ### Cross-Platform Tools (18 tools)
 | Tool | Description |
 |------|-------------|
 | Git | Version control system |
-| Visual Studio Code | Code editor with 31 extensions and 40+ settings |
+| Visual Studio Code | Code editor with 30 extensions and 40+ settings |
 | Windows Terminal | Modern terminal application (via winget) |
 | PowerShell 7 | Latest PowerShell version |
 | Docker Desktop | Container platform with auto-configuration |
@@ -49,7 +49,7 @@ A high-performance development environment setup tool for Windows that automatic
 | Developer Fonts | CascadiaMono Nerd Font (downloaded) + TH Sarabun PSK (bundled) |
 | Notepad++ | Free source code editor with syntax highlighting |
 | Postman | API platform for building, testing, and documenting APIs |
-| RustDesk | Open-source remote desktop client |
+| RustDesk | Open-source remote desktop client (from GitHub releases) |
 | WireGuard | Modern VPN client for secure network tunneling |
 | Google Chrome | Fast, secure web browser from Google |
 | Brave Browser | Privacy-focused Chromium browser with built-in ad blocking |
@@ -59,11 +59,11 @@ A high-performance development environment setup tool for Windows that automatic
 | Browser Privacy Settings | Chrome/Edge/Brave: ask download, disable background/analytics/startup boost, remove startup entries |
 | WSL2 Memory Limit | Configure .wslconfig: memory=4GB, swap=8GB, localhostForwarding=true |
 
-## VS Code Extensions (31 auto-installed)
+## VS Code Extensions (30 auto-installed)
 
 | Category | Extensions |
 |----------|-----------|
-| **C# / .NET** | modelharbor-agent, vscode-dotnet-runtime, dotnet, csharp, csdevkit, vscodeintellicode-csharp, vscode-sqlite, csharpextensions |
+| **C# / .NET** | modelharbor-agent, vscode-dotnet-runtime, dotnet, csharp, csdevkit, vscode-sqlite, csharpextensions |
 | **Python / Jupyter** | python, debugpy, vscode-pylance, jupyter, ruff |
 | **React / Frontend** | es7-react-js-snippets, vscode-tailwindcss, vscode-eslint, prettier, auto-rename-tag, path-intellisense, npm-intellisense, dotenv |
 | **Vue.js** | volar |
@@ -152,6 +152,10 @@ dotnet publish DevToolInstaller.csproj -c Release -r win-arm64 --self-contained 
 | Enter | Install all selected |
 | Esc | Exit |
 
+### Installing with an AI agent
+
+[AGENT-INSTALL.md](AGENT-INSTALL.md) is a guide an AI agent such as Claude Code can follow to install the same tools. Use it to pick a few tools, set up a machine that already has some of them, or troubleshoot a failed install. For a full setup of a new machine, the exe is faster.
+
 ### Bundled Files
 
 The exe requires these files alongside it:
@@ -166,6 +170,7 @@ The exe requires these files alongside it:
 
 - **DownloadManager**: Handles multithreaded downloads with progress tracking
 - **ConsoleHelper**: Thread-safe console output with colored formatting
+- **GitHubReleases**: Finds the newest installer on GitHub releases at run time
 - **ProcessHelper**: Manages process execution and tool detection
 - **MenuSystem**: Interactive TUI with individual tool selection, category toggles, and batch install
 - **IInstaller Interface**: Common interface for all tool installers
@@ -177,7 +182,7 @@ The exe requires these files alongside it:
 |----------|-------|
 | C# Development | .NET 10 SDK |
 | Python Development | Python, pip, Poetry, uv, VC++ Build Tools |
-| Node.js Development | NVM, Node.js 20, npm, Dev Tools (pnpm, nodemon, typescript, ts-node) |
+| Node.js Development | NVM, Node.js LTS, npm, Dev Tools (pnpm, nodemon, typescript, tsx) |
 | Cross-Platform Tools | Git, VS Code, Terminal, PowerShell 7, Docker, Oh My Posh, Fonts, Notepad++, Postman, RustDesk, WireGuard, Chrome, Brave, Firefox, Opera, Explorer Settings, Browser Settings, WSL2 Config |
 
 ### AOT Compatibility

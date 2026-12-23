@@ -25,7 +25,6 @@ public class VSCodeInstaller : IInstaller
         "formulahendry.dotnet",
         "ms-dotnettools.csharp",
         "ms-dotnettools.csdevkit",
-        "ms-dotnettools.vscodeintellicode-csharp",
         "alexcvzz.vscode-sqlite",
         "kreativ-software.csharpextensions",
 

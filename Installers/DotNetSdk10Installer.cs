@@ -19,15 +19,16 @@ public class DotNetSdk10Installer : IInstaller
 
     private void InitializeInstallerDetails()
     {
+        // aka.ms links always redirect to the newest 10.0.x SDK
         if (RuntimeInformation.OSArchitecture == Architecture.Arm64)
         {
-            DownloadUrl = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.100/dotnet-sdk-10.0.100-win-arm64.exe";
-            InstallerFileName = "dotnet-sdk-10.0.100-win-arm64.exe";
+            DownloadUrl = "https://aka.ms/dotnet/10.0/dotnet-sdk-win-arm64.exe";
+            InstallerFileName = "dotnet-sdk-10.0-win-arm64.exe";
         }
         else // Default to x64
         {
-            DownloadUrl = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.100/dotnet-sdk-10.0.100-win-x64.exe";
-            InstallerFileName = "dotnet-sdk-10.0.100-win-x64.exe";
+            DownloadUrl = "https://aka.ms/dotnet/10.0/dotnet-sdk-win-x64.exe";
+            InstallerFileName = "dotnet-sdk-10.0-win-x64.exe";
         }
     }
 

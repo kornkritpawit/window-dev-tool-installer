@@ -23,14 +23,13 @@
 ## GitInstaller
 
 ### Purpose
-ติดตั้ง **Git for Windows v2.52.0** (64-bit) ระบบ version control แบบ distributed
+ติดตั้ง **Git for Windows** ล่าสุด (64-bit) ระบบ version control แบบ distributed
 
 ### Details
 - **Installation Method**: winget (primary) / direct download (fallback)
 - **Winget ID**: `Git.Git`
-- **Fallback Download URL**: `https://github.com/git-for-windows/git/releases/download/v2.52.0.windows.1/Git-2.52.0-64-bit.exe`
+- **Fallback Download**: release ล่าสุดของ `git-for-windows/git` (ค้นผ่าน `GitHubReleases`)
 - **Installer Filename**: `GitSetup.exe`
-- **Target Version**: `2.52.0` (64-bit)
 - **Category**: CrossPlatform
 - **Dependencies**: None
 
@@ -77,14 +76,13 @@
 ## PowerShell7Installer
 
 ### Purpose
-ติดตั้ง **PowerShell 7.5.4** — cross-platform shell และ automation framework
+ติดตั้ง **PowerShell 7** — cross-platform shell และ automation framework
 
 ### Details
 - **Installation Method**: winget (primary) / direct MSI download (fallback)
 - **Winget ID**: `Microsoft.PowerShell`
-- **Fallback Download URL**: `https://github.com/PowerShell/PowerShell/releases/download/v7.5.4/PowerShell-7.5.4-win-x64.msi`
+- **Fallback Download**: MSI ล่าสุดของ PowerShell 7.6 LTS (ค้นผ่าน `GitHubReleases`) เพราะ 7.7 ขึ้นไปไม่มี MSI แล้ว
 - **Installer Filename**: `PowerShell7Setup.msi`
-- **Target Version**: `7.5.4` (x64)
 - **Category**: CrossPlatform
 - **Dependencies**: None
 
@@ -162,8 +160,7 @@
 ติดตั้ง **RustDesk** — remote desktop client แบบ open-source รองรับ self-hosted server
 
 ### Details
-- **Installation Method**: winget only
-- **Winget ID**: `RustDesk.RustDesk`
+- **Installation Method**: MSI จาก GitHub releases ของ `rustdesk/rustdesk` (ค้นผ่าน `GitHubReleases`)
 - **Category**: CrossPlatform
 - **Dependencies**: None
 
@@ -175,12 +172,12 @@
    - `%ProgramFiles(x86)%\RustDesk\rustdesk.exe`
 
 ### Installation Process
-1. ตรวจสอบว่า `winget` พร้อมใช้งาน
-2. รัน `winget install --id=RustDesk.RustDesk -e --source=winget --accept-source-agreements --accept-package-agreements --force`
-3. หากไม่มี winget — แสดงคำเตือนพร้อม link ดาวน์โหลด: `https://github.com/rustdesk/rustdesk/releases`
+1. ค้นหาไฟล์ `rustdesk-<version>-x86_64.msi` จาก release ล่าสุด
+2. ดาวน์โหลดแล้วรันผ่าน `ProcessHelper.ExecuteMsiInstaller`
+3. ลบไฟล์ installer แล้วตรวจว่าติดตั้งแล้วจริง
 
 ### หมายเหตุ
-- ไม่มี fallback download อัตโนมัติ — แต่แสดง URL สำหรับดาวน์โหลดเองหากไม่มี winget
+- ผู้พัฒนา RustDesk ขอถอนแพ็กเกจออกจาก winget เมื่อมีนาคม 2026 จึงใช้ winget ไม่ได้แล้ว
 - ใช้ `IsToolInstalled` เป็น check เพิ่มเติมนอกเหนือจาก PATH
 
 ## WireGuardInstaller
@@ -222,7 +219,7 @@
 | PowerShell 7 | `Microsoft.PowerShell` | Direct download (MSI) | MSI default |
 | Notepad++ | `Notepad++.Notepad++` | ไม่มี (ต้องใช้ winget) | — |
 | Postman | `Postman.Postman` | ไม่มี (ต้องใช้ winget) | — |
-| RustDesk | `RustDesk.RustDesk` | ไม่มี (แสดง URL เท่านั้น) | — |
+| RustDesk | — (ถูกถอนออกจาก winget) | MSI จาก GitHub releases | `/quiet /norestart` |
 | WireGuard | `WireGuard.WireGuard` | Bundled installer (EXE) | `/S` |
 
 ## Usage in Application

@@ -4,7 +4,7 @@ public class NvmWindowsInstaller : IInstaller
 {
     public string Name => "NVM for Windows";
     public DevelopmentCategory Category => DevelopmentCategory.NodeJS;
-    public string Description => "Node.js version manager for Windows (nvm-windows v1.2.2)";
+    public string Description => "Node.js version manager for Windows (nvm-windows)";
     public List<string> Dependencies => new();
 
     public async Task<bool> IsInstalledAsync()

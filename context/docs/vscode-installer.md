@@ -58,7 +58,6 @@ Extensions ต่อไปนี้จะถูกลบออกอัตโน
 | `formulahendry.dotnet` | .NET Core Tools |
 | `ms-dotnettools.csharp` | C# language support |
 | `ms-dotnettools.csdevkit` | C# Dev Kit |
-| `ms-dotnettools.vscodeintellicode-csharp` | IntelliCode for C# |
 | `alexcvzz.vscode-sqlite` | SQLite Viewer |
 | `kreativ-software.csharpextensions` | C# Extensions (snippets, quick actions) |
 
@@ -105,7 +104,7 @@ Extensions ต่อไปนี้จะถูกลบออกอัตโน
 | `usernamehw.errorlens` | Error Lens (inline error display) |
 | `ms-azuretools.vscode-docker` | Docker |
 
-> รวมทั้งหมด **31 extensions** ที่ติดตั้ง (และ 2 extensions ที่ถูกลบ)
+> รวมทั้งหมด **30 extensions** ที่ติดตั้ง (และ 2 extensions ที่ถูกลบ)
 
 ## User Settings ที่ Configure
 

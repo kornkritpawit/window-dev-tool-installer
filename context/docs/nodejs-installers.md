@@ -7,40 +7,37 @@
 ชุดเครื่องมือ Node.js ปัจจุบันประกอบด้วย 4 installer หลัก:
 
 1. **NvmWindowsInstaller** - ติดตั้ง NVM for Windows
-2. **NodeJsInstaller** - ติดตั้งและสลับไปใช้ Node.js 20.19.6 (64-bit) ผ่าน nvm
+2. **NodeJsInstaller** - ติดตั้งและสลับไปใช้ Node.js 26 LTS (64-bit) ผ่าน nvm
 3. **NpmInstaller** - อัปเดต npm ให้เป็นเวอร์ชันล่าสุด
 4. **NodeJsToolsInstaller** - ติดตั้งเครื่องมือพัฒนา Node.js แบบ global
-
-> หมายเหตุ: **NodeJs22Installer** ถูกถอดออกจากการลงทะเบียนใน ToolRegistry แล้ว (ไม่ได้ถูกเรียกใช้งานใน flow หลัก) แต่ไฟล์โค้ดยังคงอยู่ในโปรเจกต์
 
 ## Dependency Chain
 
 Dependency chain ใหม่สำหรับหมวด Node.js คือ:
 
-**NVM for Windows → Node.js 20 → NPM / Node.js Tools**
+**NVM for Windows → Node.js LTS → NPM / Node.js Tools**
 
 รายละเอียด dependency:
 - **NvmWindowsInstaller**: ไม่มี dependency
 - **NodeJsInstaller**: ขึ้นกับ NVM for Windows
-- **NpmInstaller**: ขึ้นกับ Node.js 20
-- **NodeJsToolsInstaller**: ขึ้นกับ Node.js 20
+- **NpmInstaller**: ขึ้นกับ Node.js LTS
+- **NodeJsToolsInstaller**: ขึ้นกับ Node.js LTS
 
 ## NvmWindowsInstaller
 
 ### Purpose
-ติดตั้ง **nvm-windows v1.2.2** เพื่อใช้จัดการหลายเวอร์ชันของ Node.js บน Windows
+ติดตั้ง **nvm-windows** เพื่อใช้จัดการหลายเวอร์ชันของ Node.js บน Windows
 
 ### Details
 - **Package Source**: winget
 - **Package ID**: `CoreyButler.NVMforWindows`
-- **Target Version**: `1.2.2`
 - **Installation Method**: ติดตั้งผ่าน winget แบบ silent/non-interactive
 - **Category**: NodeJS
 - **Dependencies**: None
 
 ### Installation Process
 1. ตรวจสอบว่า `nvm` ถูกติดตั้งแล้วหรือไม่
-2. ติดตั้งผ่านคำสั่ง winget โดยใช้แพ็กเกจ `CoreyButler.NVMforWindows` เวอร์ชัน `1.2.2`
+2. ติดตั้งผ่านคำสั่ง winget โดยใช้แพ็กเกจ `CoreyButler.NVMforWindows`
 3. ตรวจสอบความพร้อมใช้งานของคำสั่ง `nvm`
 
 ## NodeJsInstaller
@@ -49,37 +46,18 @@ Dependency chain ใหม่สำหรับหมวด Node.js คือ:
 ติดตั้ง Node.js runtime เวอร์ชันที่กำหนดสำหรับโปรเจกต์ โดยใช้ nvm แทน MSI installer
 
 ### Details
-- **Target Node Version**: `20.19.6` (64-bit)
+- **Target Node Version**: `26` (LTS, 64-bit) — nvm เลือก 26.x ล่าสุดให้
 - **Installation Method**: nvm commands
 - **Category**: NodeJS
 - **Dependencies**: NVM for Windows (NvmWindowsInstaller)
 - **Commands Used**:
-  - `nvm install 20.19.6`
-  - `nvm use 20.19.6`
+  - `nvm install 26`
+  - `nvm use 26`
 
 ### Installation Process
-1. เรียก `nvm install 20.19.6` เพื่อติดตั้ง Node.js เวอร์ชันที่ต้องการ
-2. เรียก `nvm use 20.19.6` เพื่อสลับ active version
+1. เรียก `nvm install 26` เพื่อติดตั้ง Node.js เวอร์ชันที่ต้องการ
+2. เรียก `nvm use 26` เพื่อสลับ active version
 3. ตรวจสอบการติดตั้งด้วยคำสั่ง `node --version`
-
-## NodeJs20Installer
-
-### Purpose
-ติดตั้ง Node.js 20 สำหรับ workflow ที่อ้างอิง installer เฉพาะเวอร์ชัน
-
-### Details
-- **Target Node Version**: `20.19.6` (64-bit)
-- **Installation Method**: nvm commands
-- **Category**: NodeJS
-- **Dependencies**: NVM for Windows (NvmWindowsInstaller)
-- **Commands Used**:
-  - `nvm install 20.19.6`
-  - `nvm use 20.19.6`
-
-### Installation Process
-1. เรียก `nvm install 20.19.6`
-2. เรียก `nvm use 20.19.6`
-3. ตรวจสอบผลด้วย `node --version`
 
 ## NpmInstaller
 
@@ -89,7 +67,7 @@ Dependency chain ใหม่สำหรับหมวด Node.js คือ:
 ### Details
 - **Installation Method**: ใช้ npm อัปเดตตัวเอง
 - **Category**: NodeJS
-- **Dependencies**: Node.js 20
+- **Dependencies**: Node.js LTS
 - **Features**:
   - ตรวจสอบการมีอยู่ของ npm
   - อัปเดต npm ผ่าน `npm install -g npm@latest`
@@ -108,13 +86,13 @@ Dependency chain ใหม่สำหรับหมวด Node.js คือ:
 ### Details
 - **Installation Method**: ใช้ npm ติดตั้ง global packages
 - **Category**: NodeJS
-- **Dependencies**: Node.js 20
+- **Dependencies**: Node.js LTS
 - **Tools Installed**:
   - **pnpm**: Package manager ที่เร็วและประหยัดพื้นที่ดิสก์
   - **nodemon**: รีสตาร์ตแอป Node.js อัตโนมัติเมื่อไฟล์เปลี่ยน
   - **express-generator**: สร้างโครง Express.js
   - **typescript**: TypeScript compiler
-  - **ts-node**: รัน TypeScript ได้โดยตรง
+  - **tsx**: รัน TypeScript ได้โดยตรง (แทน ts-node ที่ใช้กับ TypeScript 7 ไม่ได้)
 
 ### Installation Process
 1. ตรวจสอบแต่ละแพ็กเกจว่าเคยติดตั้งแล้วหรือไม่
@@ -128,7 +106,7 @@ Installers เหล่านี้ถูกลงทะเบียนใน To
 - การเลือกติดตั้งรายเครื่องมือ
 - กลไก dependency-aware installation ตาม chain ใหม่:
   - NVM for Windows ก่อน
-  - ตามด้วย Node.js 20
+  - ตามด้วย Node.js LTS
   - แล้วจึง npm และ Node.js tools
 
 ## Error Handling and Verification

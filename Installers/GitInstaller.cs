@@ -2,7 +2,6 @@ namespace DevToolInstaller.Installers;
 
 public class GitInstaller : IInstaller
 {
-    private const string DownloadUrl = "https://github.com/git-for-windows/git/releases/download/v2.52.0.windows.1/Git-2.52.0-64-bit.exe";
     private const string InstallerFileName = "GitSetup.exe";
 
     public string Name => "Git";
@@ -47,7 +46,14 @@ public class GitInstaller : IInstaller
             var tempPath = Path.GetTempPath();
             var installerPath = Path.Combine(tempPath, InstallerFileName);
 
-            await DownloadManager.DownloadFileAsync(DownloadUrl, installerPath, Name, progressReporter, cancellationToken);
+            var downloadUrl = await GitHubReleases.FindAssetUrlAsync("git-for-windows/git", @"^Git-[\d.]+-64-bit\.exe$", cancellationToken);
+            if (downloadUrl == null)
+            {
+                progressReporter?.ReportError("Could not find a Git installer on GitHub");
+                return false;
+            }
+
+            await DownloadManager.DownloadFileAsync(downloadUrl, installerPath, Name, progressReporter, cancellationToken);
 
             progressReporter?.ReportStatus("Running Git installer...");
             progressReporter?.ReportProgress(70);

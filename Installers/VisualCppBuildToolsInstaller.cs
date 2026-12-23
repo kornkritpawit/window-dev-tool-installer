@@ -2,7 +2,7 @@ namespace DevToolInstaller.Installers;
 
 public class VisualCppBuildToolsInstaller : IInstaller
 {
-    private const string DownloadUrl = "https://aka.ms/vs/17/release/vs_buildtools.exe";
+    private const string DownloadUrl = "https://aka.ms/vs/stable/vs_buildtools.exe";
     private const string InstallerFileName = "vs_buildtools.exe";
 
     public string Name => "Visual C++ Build Tools";
@@ -12,27 +12,14 @@ public class VisualCppBuildToolsInstaller : IInstaller
 
     public async Task<bool> IsInstalledAsync()
     {
-        // Check if Visual C++ Build Tools are installed by looking for vcvarsall.bat
-        var programFiles = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
-        var programFilesX86 = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86);
-        
-        var possiblePaths = new[]
-        {
-            Path.Combine(programFiles, "Microsoft Visual Studio", "2022", "BuildTools", "VC", "Auxiliary", "Build", "vcvarsall.bat"),
-            Path.Combine(programFilesX86, "Microsoft Visual Studio", "2022", "BuildTools", "VC", "Auxiliary", "Build", "vcvarsall.bat"),
-            Path.Combine(programFiles, "Microsoft Visual Studio", "2019", "BuildTools", "VC", "Auxiliary", "Build", "vcvarsall.bat"),
-            Path.Combine(programFilesX86, "Microsoft Visual Studio", "2019", "BuildTools", "VC", "Auxiliary", "Build", "vcvarsall.bat")
-        };
+        // vswhere ships with every Visual Studio installer and finds the C++ tools in any version or edition
+        var vswhere = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),
+            "Microsoft Visual Studio", "Installer", "vswhere.exe");
 
-        foreach (var path in possiblePaths)
-        {
-            if (File.Exists(path))
-            {
-                return true;
-            }
-        }
-
-        return false;
+        var output = await ProcessHelper.GetCommandOutput(vswhere,
+            "-products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath");
+        return !string.IsNullOrWhiteSpace(output);
     }
 
     public async Task<bool> InstallAsync(IProgressReporter? progressReporter = null, CancellationToken cancellationToken = default)

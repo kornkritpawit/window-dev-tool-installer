@@ -297,7 +297,7 @@ public class OhMyPoshInstaller : IInstaller
         else
         {
             // Fallback to built-in paradox theme
-            sb.AppendLine("oh-my-posh init pwsh --config \"$env:POSH_THEMES_PATH\\paradox.omp.json\" | Invoke-Expression");
+            sb.AppendLine("oh-my-posh init pwsh --config paradox | Invoke-Expression");
         }
 
         // Add PSReadLine configuration

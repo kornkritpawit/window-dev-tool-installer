@@ -50,44 +50,24 @@ static async Task EnsureWingetInstalledAsync()
         return; // winget is already installed
     }
 
-    ConsoleHelper.WriteInfo("winget not found. Installing winget...");
-    
-    try
+    ConsoleHelper.WriteInfo("winget not found. Installing winget (this can take a few minutes)...");
+
+    // Microsoft's documented way to install winget together with the components it depends on
+    const string script =
+        "$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; " +
+        "Install-PackageProvider -Name NuGet -Force | Out-Null; " +
+        "Install-Module -Name Microsoft.WinGet.Client -Force -Repository PSGallery | Out-Null; " +
+        "Repair-WinGetPackageManager -AllUsers";
+    await ProcessHelper.GetCommandOutput("powershell", $"-NoProfile -ExecutionPolicy Bypass -Command \"{script}\"");
+    ProcessHelper.RefreshEnvironmentVariables();
+
+    if (await ProcessHelper.FindExecutableInPathAsync("winget"))
     {
-        // Download and install winget
-        var wingetUrl = "https://aka.ms/getwinget";
-        var tempPath = Path.GetTempPath();
-        var wingetInstaller = Path.Combine(tempPath, "winget.msixbundle");
-        
-        await DownloadManager.DownloadFileAsync(wingetUrl, wingetInstaller, "winget");
-        
-        var success = ProcessHelper.ExecuteInstaller(wingetInstaller, "/quiet");
-        
-        if (success)
-        {
-            ConsoleHelper.WriteSuccess("winget installed successfully!");
-            
-            // Refresh environment variables to make winget available
-            ProcessHelper.RefreshEnvironmentVariables();
-            
-            // Wait a moment for the installation to complete
-            await Task.Delay(2000);
-        }
-        else
-        {
-            ConsoleHelper.WriteWarning("Failed to install winget. Some installers may not work properly.");
-        }
-        
-        // Clean up
-        if (File.Exists(wingetInstaller))
-        {
-            File.Delete(wingetInstaller);
-        }
+        ConsoleHelper.WriteSuccess("winget installed successfully!");
     }
-    catch (Exception ex)
+    else
     {
-        ConsoleHelper.WriteError($"Failed to install winget: {ex.Message}");
-        ConsoleHelper.WriteWarning("Some installers may not work properly without winget.");
+        ConsoleHelper.WriteWarning("Failed to install winget. Some installers may not work properly.");
     }
 }
 

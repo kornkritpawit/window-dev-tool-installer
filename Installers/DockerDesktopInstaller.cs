@@ -111,7 +111,7 @@ public class DockerDesktopInstaller : IInstaller
             
             var settingsPath = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-                "Docker Desktop", "settings.json");
+                "Docker", "settings-store.json");
 
             if (File.Exists(settingsPath))
             {
@@ -119,13 +119,13 @@ public class DockerDesktopInstaller : IInstaller
                 var settings = JsonSerializer.Deserialize(jsonString, DockerSettingsContext.Default.DictionaryStringObject) ?? new();
 
                 // Set memory to 2GB
-                settings["memoryMiB"] = 2048;
+                settings["MemoryMiB"] = 2048;
                 
                 // Set CPUs to all available
-                settings["cpus"] = Environment.ProcessorCount;
+                settings["Cpus"] = Environment.ProcessorCount;
                 
                 // Set swap to 1GB
-                settings["swapMiB"] = 1024;
+                settings["SwapMiB"] = 1024;
 
                 var updatedJson = JsonSerializer.Serialize(settings, DockerSettingsContext.Default.DictionaryStringObject);
                 await File.WriteAllTextAsync(settingsPath, updatedJson);

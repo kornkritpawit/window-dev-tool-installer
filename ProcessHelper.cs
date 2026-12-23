@@ -74,7 +74,6 @@ public static class ProcessHelper
             searchPaths.Add(Path.Combine(programFiles, "Git", "cmd"));
             searchPaths.Add(Path.Combine(programFiles, "nodejs"));
             searchPaths.Add(Path.Combine(localAppData, "Programs"));
-            searchPaths.Add(Path.Combine(localAppData, "Microsoft", "WindowsApps"));
             if (!string.IsNullOrWhiteSpace(appData))
             {
                 searchPaths.Add(Path.Combine(appData, "Local", "Programs"));
@@ -99,6 +98,12 @@ public static class ProcessHelper
                     searchPaths.Add(rp);
                 }
             }
+        }
+
+        // Last, so the Microsoft Store placeholder aliases here (e.g. python.exe) never hide a real install
+        if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+        {
+            searchPaths.Add(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Microsoft", "WindowsApps"));
         }
 
         foreach (var path in searchPaths.Where(p => !string.IsNullOrWhiteSpace(p) && Directory.Exists(p)))

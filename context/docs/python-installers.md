@@ -6,7 +6,7 @@
 
 ชุดเครื่องมือ Python ปัจจุบันประกอบด้วย 5 installer:
 
-1. **PythonInstaller** - ติดตั้ง Python 3.12.5 interpreter
+1. **PythonInstaller** - ติดตั้ง Python 3.14 interpreter
 2. **PipInstaller** - ตรวจสอบและอัปเดต pip package manager
 3. **PoetryInstaller** - ติดตั้ง Poetry dependency management tool
 4. **UvInstaller** - ติดตั้ง uv (Rust-based Python package installer)
@@ -26,27 +26,25 @@
 ## PythonInstaller
 
 ### Purpose
-ติดตั้ง **Python 3.12.5** (64-bit) สำหรับ Windows
+ติดตั้ง **Python 3.14** (64-bit) สำหรับ Windows
 
 ### Details
-- **Package Source**: ดาวน์โหลดโดยตรงจาก python.org
-- **Download URL**: `https://www.python.org/ftp/python/3.12.5/python-3.12.5-amd64.exe`
-- **Target Version**: `3.12.5`
-- **Installation Method**: ดาวน์โหลด installer แล้วรันแบบ quiet
+- **Winget ID**: `Python.Python.3.14` (ได้ 3.14.x ล่าสุด)
+- **Fallback Download URL**: `https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.exe`
+- **Installation Method**: winget (primary) / ดาวน์โหลดโดยตรงแบบ quiet (fallback)
 - **Category**: Python
 - **Dependencies**: None
 
 ### Installation Process
-1. ดาวน์โหลดไฟล์ `python-3.12.5-amd64.exe` จาก python.org ไปยัง temp directory
-2. รัน installer ด้วย arguments: `/quiet InstallAllUsers=1 PrependPath=1 Include_test=0`
+1. ติดตั้งผ่าน winget หรือดาวน์โหลดจาก python.org หาก winget ล้มเหลว
+2. ทั้งสองวิธีรัน installer ด้วย arguments: `/quiet InstallAllUsers=1 PrependPath=1 Include_test=0`
    - `InstallAllUsers=1` — ติดตั้งให้ทุก user บนเครื่อง
    - `PrependPath=1` — เพิ่ม Python ลง PATH อัตโนมัติ
    - `Include_test=0` — ไม่ติดตั้ง test suite (ประหยัดเนื้อที่)
 3. ลบไฟล์ installer หลังติดตั้งเสร็จ
 
 ### IsInstalled Logic
-- ตรวจสอบ `python.exe` ผ่าน `FindExecutableInPathAsync` (ค้นใน PATH)
-- ตรวจสอบผ่าน `ProcessHelper.IsToolInstalled("python")` (ค้นจาก registry/where command)
+- รัน `python --version` แล้วต้องได้ `Python 3` (ไม่เช็กแค่ว่ามีไฟล์ เพราะ Windows มี `python.exe` ที่เป็น alias ไป Microsoft Store)
 
 ## PipInstaller
 
@@ -141,7 +139,7 @@ Installer จะค้นหา `poetry.exe` ตามลำดับ:
 
 ### Details
 - **Package Source**: ดาวน์โหลดโดยตรงจาก Microsoft
-- **Download URL**: `https://aka.ms/vs/17/release/vs_buildtools.exe`
+- **Download URL**: `https://aka.ms/vs/stable/vs_buildtools.exe`
 - **Installation Method**: ดาวน์โหลด Visual Studio Build Tools installer แล้วรันแบบ quiet
 - **Category**: Python
 - **Dependencies**: None
@@ -157,13 +155,7 @@ Installer จะค้นหา `poetry.exe` ตามลำดับ:
 3. ลบไฟล์ installer หลังติดตั้งเสร็จ
 
 ### IsInstalled Logic
-ตรวจสอบการมีอยู่ของไฟล์ `vcvarsall.bat` ในตำแหน่งมาตรฐาน:
-- `%ProgramFiles%\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvarsall.bat`
-- `%ProgramFiles(x86)%\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvarsall.bat`
-- `%ProgramFiles%\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliary\Build\vcvarsall.bat`
-- `%ProgramFiles(x86)%\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliary\Build\vcvarsall.bat`
-
-> รองรับทั้ง Visual Studio 2019 และ 2022
+ใช้ `vswhere.exe` ค้นหา component `Microsoft.VisualStudio.Component.VC.Tools.x86.x64` จึงรองรับ Visual Studio ทุกเวอร์ชันและทุก edition
 
 ## Usage in Application
 

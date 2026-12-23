@@ -8,13 +8,13 @@ public class NodeJsToolsInstaller : IInstaller
         { "nodemon", "Tool for automatically restarting Node.js applications on file changes" },
         { "express-generator", "Express.js application generator for scaffolding" },
         { "typescript", "TypeScript compiler for JavaScript development" },
-        { "ts-node", "TypeScript execution environment for Node.js" }
+        { "tsx", "Run TypeScript files directly in Node.js" }
     };
 
     public string Name => "Node.js Development Tools";
     public DevelopmentCategory Category => DevelopmentCategory.NodeJS;
-    public string Description => "Common Node.js development tools including pnpm, nodemon, express-generator, typescript, and ts-node";
-    public List<string> Dependencies => new() { "Node.js 20" };
+    public string Description => "Common Node.js development tools including pnpm, nodemon, express-generator, typescript, and tsx";
+    public List<string> Dependencies => new() { "Node.js LTS" };
 
     public async Task<bool> IsInstalledAsync()
     {

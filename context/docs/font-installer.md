@@ -7,7 +7,7 @@
 ตัวติดตั้งใช้ฟอนต์จาก 2 แหล่ง:
 
 - **CascadiaMono Nerd Font** — ดาวน์โหลดที่ runtime จาก GitHub Releases:
-  `https://github.com/ryanoasis/nerd-fonts/releases/download/v3.4.0/CascadiaMono.zip`
+  `https://github.com/ryanoasis/nerd-fonts/releases/latest/download/CascadiaMono.zip`
 - **TH Sarabun PSK** — ฝังมากับโปรเจกต์ (bundled) ในโฟลเดอร์ `font/THSARABUN_PSK.zip`
 
 ## วิธีติดตั้ง

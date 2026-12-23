@@ -18,7 +18,7 @@ public static class ToolRegistry
         new UvInstaller(),
         new VisualCppBuildToolsInstaller(),
         new NvmWindowsInstaller(),
-        new NodeJs20Installer(),
+        new NodeJsInstaller(),
         new NpmInstaller(),
         new NodeJsToolsInstaller(),
         new OhMyPoshInstaller(),
