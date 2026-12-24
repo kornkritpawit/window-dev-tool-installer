@@ -72,6 +72,52 @@ public class DotNetSdkInstallerTests : IDisposable
     }
 }
 
+public class DotNetSdk11InstallerTests : IDisposable
+{
+    private readonly DotNetSdk11Installer _installer;
+    private readonly Mock<IProgressReporter> _progressMock;
+
+    public DotNetSdk11InstallerTests()
+    {
+        _installer = new DotNetSdk11Installer();
+        _progressMock = new Mock<IProgressReporter>();
+    }
+
+    public void Dispose() { }
+
+    [Fact]
+    public void Constructor_InitializesInstaller()
+    {
+        // Assert
+        Assert.NotNull(_installer);
+        Assert.Equal(".NET 11 SDK", _installer.Name);
+        Assert.Equal(DevelopmentCategory.CSharp, _installer.Category);
+    }
+
+    [Fact]
+    public async Task IsInstalledAsync_ReturnsFalse_WhenDotnet11NotFound()
+    {
+        // Act
+        var result = await _installer.IsInstalledAsync();
+
+        // Assert
+        Assert.False(result);
+    }
+
+    [Fact]
+    public async Task InstallAsync_ReportsProgress_WhenInstalling()
+    {
+        // Arrange
+        var cancellationToken = CancellationToken.None;
+
+        // Act
+        var result = await _installer.InstallAsync(_progressMock.Object, cancellationToken);
+
+        // Assert
+        _progressMock.Verify(x => x.ReportStatus(It.IsAny<string>()), Times.AtLeastOnce);
+    }
+}
+
 public class DotNetSdk10InstallerTests : IDisposable
 {
     private readonly DotNetSdk10Installer _installer;

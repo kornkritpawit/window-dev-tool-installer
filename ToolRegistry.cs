@@ -7,6 +7,7 @@ public static class ToolRegistry
     private static readonly List<IInstaller> _allInstallers = new()
     {
         // .NET SDKs
+        new DotNetSdk11Installer(),
         new DotNetSdk10Installer(),
         new DotNetSdkInstaller(), // .NET 8
         

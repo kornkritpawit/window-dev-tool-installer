@@ -50,16 +50,18 @@ public static class VersionHelper
             // Get the latest release - the structure may vary, try different approaches
             string? version = null;
             
+            // "latest-sdk" is the SDK version. "latest-release" is the runtime version (for example
+            // 10.0.16 instead of 10.0.405), and an SDK URL built from it returns 404.
+            if (root.TryGetProperty("latest-sdk", out var latestSdkElement) && latestSdkElement.ValueKind == JsonValueKind.String)
+            {
+                version = latestSdkElement.GetString();
+            }
+            
             // Try to get the latest release version from the JSON
             // The API structure may have changed, so we'll handle different possible structures
-            if (root.TryGetProperty("latest-release", out var latestReleaseElement))
+            if (string.IsNullOrEmpty(version) && root.TryGetProperty("latest-release", out var latestReleaseElement))
             {
-                if (latestReleaseElement.ValueKind == JsonValueKind.String)
-                {
-                    // If latest-release is a string, use it as the version
-                    version = latestReleaseElement.GetString();
-                }
-                else if (latestReleaseElement.ValueKind == JsonValueKind.Object)
+                if (latestReleaseElement.ValueKind == JsonValueKind.Object)
                 {
                     // If latest-release is an object with an sdk property
                     if (latestReleaseElement.TryGetProperty("sdk", out var sdkElement))

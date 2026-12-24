@@ -15,10 +15,12 @@ A high-performance development environment setup tool for Windows that automatic
 
 ## Installed Tools (28 total)
 
-### C# Development (1 tool)
+### C# Development (3 tools)
 | Tool | Description |
 |------|-------------|
-| .NET 10 SDK | Latest .NET development framework |
+| .NET 11 SDK | Latest .NET development framework |
+| .NET 10 SDK | For projects still on .NET 10 |
+| .NET 8 SDK | For projects still on .NET 8 (support ended November 2026) |
 
 ### Python Development (5 tools)
 | Tool | Description |
@@ -105,12 +107,12 @@ Applied to Chrome, Edge, and Brave via `HKCU\SOFTWARE\Policies\`:
 
 ### Prerequisites
 
-- .NET 10 SDK
+- .NET 11 SDK
 - **For AOT builds:** Must build on Windows (x64 or ARM64)
 
-Install .NET 10 SDK:
+Install .NET 11 SDK:
 ```powershell
-winget install Microsoft.DotNet.SDK.10
+winget install Microsoft.DotNet.SDK.11
 ```
 
 ### Build Script
@@ -175,7 +177,7 @@ The exe requires these files alongside it:
 
 | Category | Tools |
 |----------|-------|
-| C# Development | .NET 10 SDK |
+| C# Development | .NET 11 SDK, .NET 10 SDK, .NET 8 SDK |
 | Python Development | Python, pip, Poetry, uv, VC++ Build Tools |
 | Node.js Development | NVM, Node.js 20, npm, Dev Tools (pnpm, nodemon, typescript, ts-node) |
 | Cross-Platform Tools | Git, VS Code, Terminal, PowerShell 7, Docker, Oh My Posh, Fonts, Notepad++, Postman, RustDesk, WireGuard, Chrome, Brave, Firefox, Opera, Explorer Settings, Browser Settings, WSL2 Config |
@@ -202,7 +204,7 @@ The exe requires these files alongside it:
 - Internet connection for downloads
 
 ### Development System
-- .NET 10 SDK
+- .NET 11 SDK
 - Windows (for AOT builds)
 
 ## Post-Installation

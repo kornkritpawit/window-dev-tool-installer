@@ -31,6 +31,7 @@ public class ToolRegistryTests
         var toolTexts = tools.Select(t => t.Text).ToList();
         
         // .NET SDKs
+        Assert.Contains(".NET 11 SDK", toolTexts);
         Assert.Contains(".NET 10 SDK", toolTexts);
         Assert.Contains(".NET 8 SDK", toolTexts);
         
