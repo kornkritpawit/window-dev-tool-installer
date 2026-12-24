@@ -6,7 +6,8 @@ public static class ToolRegistry
 {
     private static readonly List<IInstaller> _allInstallers = new()
     {
-        new DotNetSdk10Installer(),
+        new DotNetSdkInstaller(11),
+        new DotNetSdkInstaller(10), // for projects still pinned to .NET 10
         new VSCodeInstaller(),
         new GitInstaller(),
         new WindowsTerminalInstaller(),

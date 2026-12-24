@@ -5,7 +5,7 @@
 - [Code Signing Feature](code-signing.md) - Information about code signing with USB token certificates
 - [Node.js Installers](nodejs-installers.md) - รายละเอียดการติดตั้ง Node.js toolchain ผ่าน nvm-windows และ dependency chain ที่เกี่ยวข้อง
 - [Python Installers](python-installers.md) - รายละเอียดการติดตั้ง Python toolchain (Python, Pip, Poetry, uv, Visual C++ Build Tools)
-- [.NET SDK Installer](dotnet-installer.md) - รายละเอียดการติดตั้ง .NET 10 SDK พร้อม architecture detection
+- [.NET SDK Installer](dotnet-installer.md) - รายละเอียดการติดตั้ง .NET 11 และ .NET 10 SDK พร้อม architecture detection
 - [VS Code Installer](vscode-installer.md) - รายละเอียดการติดตั้ง Visual Studio Code พร้อม extensions และ user settings
 - [Font Installer](font-installer.md) - รายละเอียดการติดตั้งฟอนต์จากไฟล์ zip ที่มากับโปรเจกต์ และพฤติกรรมการแทนที่ไฟล์เดิม
 - [Oh My Posh Installer](oh-my-posh-installer.md) - ตัวติดตั้ง Oh My Posh + custom Paradox theme + PowerShell profile configuration

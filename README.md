@@ -8,17 +8,18 @@ A high-performance development environment setup tool for Windows that automatic
 - 🚀 **Multithreaded Downloads**: Parallel downloads with real-time progress display
 - 📊 **Progress Tracking**: Visual feedback with download speed and percentage
 - 🎯 **Individual Tool Selection**: Checkbox UI — select individual tools or entire categories, batch install
-- 🛠️ **28 Tools**: Comprehensive development environment in one click
+- 🛠️ **29 Tools**: Comprehensive development environment in one click
 - 🎨 **30 VS Code Extensions**: Pre-configured for C#, Python, React, Vue, Svelte, and more
 - ⚙️ **40+ VS Code Settings**: Pro developer settings applied automatically
 - 🔒 **Browser Privacy Settings**: Chrome, Edge, Brave policies via Registry
 
-## Installed Tools (28 total)
+## Installed Tools (29 total)
 
-### C# Development (1 tool)
+### C# Development (2 tools)
 | Tool | Description |
 |------|-------------|
-| .NET 10 SDK | .NET LTS development framework (newest 10.0.x) |
+| .NET 11 SDK | Newest .NET development framework (newest 11.0.x) |
+| .NET 10 SDK | For projects still on .NET 10 (newest 10.0.x), installs side by side with 11 |
 
 ### Python Development (5 tools)
 | Tool | Description |
@@ -105,12 +106,12 @@ Applied to Chrome, Edge, and Brave via `HKCU\SOFTWARE\Policies\`:
 
 ### Prerequisites
 
-- .NET 10 SDK
+- .NET 11 SDK
 - **For AOT builds:** Must build on Windows (x64 or ARM64)
 
-Install .NET 10 SDK:
+Install .NET 11 SDK:
 ```powershell
-winget install Microsoft.DotNet.SDK.10
+winget install Microsoft.DotNet.SDK.11
 ```
 
 ### Build Script
@@ -184,7 +185,7 @@ The exe requires these files alongside it:
 
 | Category | Tools |
 |----------|-------|
-| C# Development | .NET 10 SDK |
+| C# Development | .NET 11 SDK, .NET 10 SDK |
 | Python Development | Python, pip, Poetry, uv, VC++ Build Tools |
 | Node.js Development | NVM, Node.js LTS, npm, Dev Tools (pnpm, nodemon, typescript, tsx) |
 | Cross-Platform Tools | Git, VS Code, Terminal, PowerShell 7, Docker, Oh My Posh, Fonts, Notepad++, Postman, RustDesk, WireGuard, Chrome, Brave, Firefox, Opera, Explorer Settings, Browser Settings, WSL2 Config |
@@ -211,7 +212,7 @@ The exe requires these files alongside it:
 - Internet connection for downloads
 
 ### Development System
-- .NET 10 SDK
+- .NET 11 SDK
 - Windows (for AOT builds)
 
 ## Post-Installation

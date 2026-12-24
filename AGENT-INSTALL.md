@@ -72,7 +72,10 @@ $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Env
 
 | เครื่องมือ | winget ID | ตรวจ |
 |---|---|---|
-| .NET 10 SDK (LTS) | `Microsoft.DotNet.SDK.10` | `dotnet --list-sdks` มี `10.0.` |
+| .NET 11 SDK (ตัวหลัก) | `Microsoft.DotNet.SDK.11` | `dotnet --list-sdks` มี `11.0.` |
+| .NET 10 SDK (เฉพาะโปรเจกต์ที่ยังใช้ 10) | `Microsoft.DotNet.SDK.10` | `dotnet --list-sdks` มี `10.0.` |
+
+> ลงคู่กันได้ `dotnet` จะใช้รุ่นใหม่สุดเอง เว้นแต่โปรเจกต์ล็อกรุ่นไว้ใน `global.json`
 
 ### Python (ทำตามลำดับ)
 
